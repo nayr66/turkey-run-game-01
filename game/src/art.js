@@ -31,23 +31,21 @@ export function drawBackground(ctx, stage, scrollX, time) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, VIEW_W, GROUND_Y);
 
-  // Sun, low and warm.
-  ctx.fillStyle = "#fff3c4";
-  ctx.beginPath();
-  ctx.arc(830, 84, 40, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Drifting clouds (parallax, slower than the world).
-  ctx.fillStyle = "rgba(255,250,238,0.85)";
-  for (let i = 0; i < 5; i++) {
-    const cx = ((i * 260 + 60 - scrollX * 0.18) % (VIEW_W + 240) + VIEW_W + 240) % (VIEW_W + 240) - 120;
-    const cy = 52 + (i % 3) * 34;
-    cloud(ctx, cx, cy, 1 + (i % 2) * 0.35);
-  }
-
   if (stage.name.includes("Kitchen")) {
     drawKitchenBackdrop(ctx, scrollX);
   } else {
+    // Sun, low and warm.
+    ctx.fillStyle = "#fff3c4";
+    ctx.beginPath();
+    ctx.arc(830, 84, 40, 0, Math.PI * 2);
+    ctx.fill();
+    // Drifting clouds (parallax, slower than the world).
+    ctx.fillStyle = "rgba(255,250,238,0.85)";
+    for (let i = 0; i < 5; i++) {
+      const cx = ((i * 260 + 60 - scrollX * 0.18) % (VIEW_W + 240) + VIEW_W + 240) % (VIEW_W + 240) - 120;
+      const cy = 52 + (i % 3) * 34;
+      cloud(ctx, cx, cy, 1 + (i % 2) * 0.35);
+    }
     drawFarmBackdrop(ctx, scrollX, time);
   }
 

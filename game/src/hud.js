@@ -96,14 +96,14 @@ export function drawHud(ctx, s) {
 export function drawTitle(ctx, best) {
   ctx.fillStyle = "rgba(43,26,16,0.45)";
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-  panel(ctx, VIEW_W / 2 - 320, 70, 640, 380);
+  panel(ctx, VIEW_W / 2 - 320, 56, 640, 412);
   ctx.textAlign = "center";
   ctx.fillStyle = PALETTE.tailGold;
   ctx.font = `bold 54px ${FONT}`;
-  ctx.fillText("GOBBLE & GO", VIEW_W / 2, 150);
+  ctx.fillText("GOBBLE & GO", VIEW_W / 2, 138);
   ctx.fillStyle = PALETTE.cream;
   ctx.font = `italic 22px ${FONT}`;
-  ctx.fillText("The Great Thanksgiving Escape", VIEW_W / 2, 186);
+  ctx.fillText("The Great Thanksgiving Escape", VIEW_W / 2, 174);
   ctx.font = `17px ${FONT}`;
   const lines = [
     "You are the turkey. Dinner is at six. You are the dinner.",
@@ -115,14 +115,14 @@ export function drawTitle(ctx, best) {
     "Dodge fences, hay bales, carving knives and hot ovens.",
     "Grab corn. Keep your 3 feathers. Mind the farmer.",
   ];
-  lines.forEach((line, i) => ctx.fillText(line, VIEW_W / 2, 232 + i * 25));
+  lines.forEach((line, i) => ctx.fillText(line, VIEW_W / 2, 218 + i * 25));
   ctx.fillStyle = PALETTE.tailGold;
   ctx.font = `bold 21px ${FONT}`;
-  ctx.fillText("Press ENTER or click to run!", VIEW_W / 2, 424);
+  ctx.fillText("Press ENTER or click to run!", VIEW_W / 2, 430);
   if (best > 0) {
     ctx.fillStyle = PALETTE.cream;
     ctx.font = `15px ${FONT}`;
-    ctx.fillText(`Best score: ${best}`, VIEW_W / 2, 448);
+    ctx.fillText(`Best score: ${best}`, VIEW_W / 2, 456);
   }
   ctx.textAlign = "left";
 }
