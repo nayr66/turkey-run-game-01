@@ -28,4 +28,6 @@ Plain static files, no build step, no libraries, no network requests: `game/inde
 
 Serve it locally with `node serve.ts`, then open http://localhost:8080.
 
+The farmer is always gaining on you and lunges when he gets close, so every obstacle is a choice: jump early and safe, or cut it fine for the close-one bonus while he is at your tail feathers. The HUD warns you as he closes in, and losing all 3 feathers means the oven wins.
+
 Built for [make.fun](https://make.fun/?ref=pce6ysea).
